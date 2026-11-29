@@ -48,7 +48,7 @@ No level can change these, not even with a deviation:
 
 - **I1.** Never commit secrets, credentials or personal data to git.
 - **I2.** Never force-push or rewrite the history of the main branch or of a branch with an open PR.
-- **I3.** Nothing enters the main branch without a PR and without its checks passing.
+- **I3.** Nothing enters the main branch without a PR and without its checks passing, in every repo, the workbench included; where the GitHub plan offers no branch protection, never commit or push to main directly.
 - **I4.** Never disable or skip tests or checks to make something pass.
 - **I5.** Report vulnerabilities privately, never in public issues.
 - **I6.** A change is not done until the documentation it affects is updated.
