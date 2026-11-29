@@ -1,4 +1,4 @@
-github.com/jgolang/errors v0.9.0 h1:eTzCC6L/qlyBzW7+ADVtnCXzhVNtYI7AY0Yk99FYSa8=
-github.com/jgolang/errors v0.9.0/go.mod h1:JjsTZeVVZMBDhzQ/13gpKoOCnpZNXrmiPZV4etIL2n8=
-github.com/jgolang/helpers v0.1.5 h1:xw8Woom1jl0rh9N9YjBmYWI9A3EVU9gYihXI9dCGDeQ=
-github.com/jgolang/helpers v0.1.5/go.mod h1:eHn2bdOKfio6f3djDUrldS/sJf42yn+s8M+ZRviv+xs=
+github.com/jgolang/errors v0.9.1 h1:Gv5pKVjHbSecMENYn8JZQxnxAWQxk3nkZrjncQ7hXH8=
+github.com/jgolang/errors v0.9.1/go.mod h1:bcK7/aHFzmQ+MKTYQ06ABTvlQKXje4VMkLxKrIcS1Ks=
+github.com/jgolang/helpers v0.2.1 h1:XB6T9ltTJYiTlClWKy4UExlxc0xy+Z4xXb/aZgjnqu8=
+github.com/jgolang/helpers v0.2.1/go.mod h1:IoeEQUHolsB+LHJpHBQeMXKRpvMMUGQXmqLMaK3ZyKM=
