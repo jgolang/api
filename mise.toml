@@ -1,0 +1,18 @@
+[tools]
+go = "latest"
+
+[tasks.setup]
+description = "Download module dependencies"
+run = "go mod download"
+
+[tasks.check]
+description = "Vet the code"
+run = "go vet ./..."
+
+[tasks.test]
+description = "Run the tests"
+run = "go test ./..."
+
+[tasks.lint]
+description = "Lint with golangci-lint"
+run = "golangci-lint run"
