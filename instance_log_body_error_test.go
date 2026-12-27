@@ -66,14 +66,24 @@ func TestBodyDecodeErrorsAreLoggedWithoutValues(t *testing.T) {
 
 			handler.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(http.MethodPost, "/pay", strings.NewReader(tt.body)))
 
-			record := recordNamed(t, decodeRecords(t, buf), "request body not unmarshaled")
+			records := decodeRecords(t, buf)
+			record := recordNamed(t, records, "request body not unmarshaled")
 			if record["error"] != tt.wantError {
 				t.Fatalf("error = %q, want %q", record["error"], tt.wantError)
 			}
-			if strings.Contains(buf.String(), tt.secret) {
-				t.Fatalf("log %q contains body value %q", buf.String(), tt.secret)
-			}
+			assertBodyValueNotLogged(t, records, tt.secret)
 		})
+	}
+}
+
+// Check every record after normalizing volatile fields that can contain the
+// same digits as a numeric body value.
+func assertBodyValueNotLogged(t *testing.T, records []logRecord, value string) {
+	t.Helper()
+	for _, record := range records {
+		if got := goldenRecord(t, record); strings.Contains(got, value) {
+			t.Fatalf("log %q contains body value %q", got, value)
+		}
 	}
 }
 
@@ -133,11 +143,10 @@ func TestTopLevelTypeErrorIsLoggedWithoutValue(t *testing.T) {
 
 	handler.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(http.MethodPost, "/pay", strings.NewReader(`123456789`)))
 
-	record := recordNamed(t, decodeRecords(t, buf), "request body not unmarshaled")
+	records := decodeRecords(t, buf)
+	record := recordNamed(t, records, "request body not unmarshaled")
 	if want := "json: cannot unmarshal number into Go value of type int16 (offset 9)"; record["error"] != want {
 		t.Fatalf("error = %q, want %q", record["error"], want)
 	}
-	if strings.Contains(buf.String(), "123456789") {
-		t.Fatalf("log %q contains the body value", buf.String())
-	}
+	assertBodyValueNotLogged(t, records, "123456789")
 }

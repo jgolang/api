@@ -841,15 +841,22 @@ func TestInstanceIgnoresPackageSensitiveLogKeys(t *testing.T) {
 }
 
 func TestWithSensitiveLogKeysRepeatedKey(t *testing.T) {
+	// A short numeric PIN can also occur in an event ID or timestamp.
+	const pin = "pin-secret-value"
 	logger, buf := newRecordingLogger()
 	a := New(WithLogger(logger), WithSensitiveLogKeys("pin", "PIN"), WithSensitiveLogKeys("pin"))
 	req := httptest.NewRequest(http.MethodGet, "/tasks", nil)
-	req.Header.Set("Pin", "1234")
+	req.Header.Set("Pin", pin)
 
 	a.Handler(ProcessRequest(okHandler)).ServeHTTP(httptest.NewRecorder(), req)
 
-	if strings.Contains(buf.String(), "1234") {
+	if strings.Contains(buf.String(), pin) {
 		t.Fatalf("Pin not masked: %s", buf)
+	}
+	headers, _ := recordNamed(t, decodeRecords(t, buf), "request")["headers"].(map[string]any)
+	values, _ := headers["Pin"].([]any)
+	if len(values) != 1 || values[0] != redactedLogValue {
+		t.Fatalf("Pin = %v, want [%s]", values, redactedLogValue)
 	}
 	if defaults := instanceSensitiveLogKeys(nil); !slices.Equal(a.sensitiveLogKeys[:len(defaults)], defaults) {
 		t.Fatalf("keys = %q, want the defaults first", a.sensitiveLogKeys)
